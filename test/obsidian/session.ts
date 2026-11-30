@@ -46,11 +46,21 @@ export const PLUGIN_TARGET = `${VAULT}/.obsidian/plugins/${PLUGIN_ID}`;
  * enabled, empty app.json), unless `empty` the vault:seed notes, and with a
  * `catalogDir` the `.mason-dev.json` that points "Browse official" at it.
  */
-export function sessionFiles({ empty, catalogDir }: { empty: boolean; catalogDir: string | null }): Record<string, string> {
+export function sessionFiles({
+	empty,
+	catalogDir,
+	manual = {},
+}: {
+	empty: boolean;
+	catalogDir: string | null;
+	/** Manual test notes (manualNotes.ts); added even to an empty vault. */
+	manual?: Record<string, string>;
+}): Record<string, string> {
 	return {
 		[`${VAULT}/.obsidian/community-plugins.json`]: JSON.stringify([PLUGIN_ID]),
 		[`${VAULT}/.obsidian/app.json`]: "{}",
 		...(empty ? {} : devVaultFiles()),
+		...manual,
 		...(catalogDir === null ? {} : { [`${PLUGIN_TARGET}/${DEV_CONFIG}`]: `${JSON.stringify({ catalogDir }, null, "\t")}\n` }),
 	};
 }
@@ -139,6 +149,8 @@ export interface TempSessionOptions {
 	catalogDir: string | null;
 	/** Copied as data.json (already validated, absolute); null keeps Mason's defaults. */
 	dataFile: string | null;
+	/** Manual test notes to seed (manualNotes.ts). */
+	manual?: Record<string, string>;
 	tmpRoot?: string;
 }
 

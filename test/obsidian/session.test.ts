@@ -51,6 +51,10 @@ describe("sessionFiles", () => {
 		const files = sessionFiles({ empty: true, catalogDir: "/repo/catalog/dist" });
 		expect(JSON.parse(files[`${PLUGIN_TARGET}/${DEV_CONFIG}`] ?? "null")).toEqual({ catalogDir: "/repo/catalog/dist" });
 	});
+	it("adds the manual test notes, even to an empty vault", () => {
+		const manual = { [`${VAULT}/Manual tests/Smoke.md`]: "- [ ] a\n" };
+		expect(sessionFiles({ empty: true, catalogDir: null, manual })).toEqual({ ...base, ...manual });
+	});
 	it("never writes a data.json (Mason's defaults apply)", () => {
 		expect(Object.keys(sessionFiles({ empty: false, catalogDir: "/c" })).some((k) => k.endsWith("data.json"))).toBe(false);
 	});

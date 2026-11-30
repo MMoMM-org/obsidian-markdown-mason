@@ -40,14 +40,18 @@ Opens a real Obsidian for inspecting the plugin by hand, on a vault that exists 
 What it does:
 
 1. Creates a temp folder (`$TMPDIR/mason-live-*`) with:
-   - `mason/`: the vault. `.obsidian/community-plugins.json` enables only `markdown-mason` (no Hot Reload), `app.json` is empty, and `main.js`, `manifest.json` and `styles.css` from the repo root are copied into `.obsidian/plugins/markdown-mason/`. Unless `--empty`, it also gets the `vault:seed` notes.
+   - `mason/`: the vault. `.obsidian/community-plugins.json` enables only `markdown-mason` (no Hot Reload), `app.json` is empty, and `main.js`, `manifest.json` and `styles.css` from the repo root are copied into `.obsidian/plugins/markdown-mason/`. Unless `--empty`, it also gets the `vault:seed` notes. Always (even with `--empty`) it gets every `.md` from `test/manual/` in a `Manual tests/` folder: the manual test checklists.
    - `.obsidian/plugins/markdown-mason/.mason-dev.json` with `{ "catalogDir": "<repo>/catalog/dist" }` when `catalog/dist/index.json` exists (`npm run build:catalog`), so **Browse official** reads the repo's catalog offline. `--no-catalog` skips it.
    - `.obsidian/plugins/markdown-mason/data.json` only with `--data <file>`.
    - `profile/`: an Electron profile whose `obsidian.json` lists only the temp vault, with app updates off.
 2. Starts the Obsidian binary directly with `--user-data-dir=<profile>` and `--remote-debugging-port`. It never uses `open -a` or `obsidian://` URLs, which would reach your own Obsidian.
 3. Connects over the Chrome DevTools Protocol (Node's built-in `WebSocket`), waits for the workspace, checks that the temp vault opened and that the version is at least the plugin's `minAppVersion` from `manifest.json` (and equals `OBSIDIAN_EXPECT_VERSION` when set), turns community plugins on (the per-vault trust flag plus a reload, like a trusted vault) and waits until Mason is loaded.
 4. Prints the vault path, whether `main.js` is a dev or a production build, where settings and the catalog come from, and the Obsidian log path. Then it waits until you quit Obsidian or press Ctrl-C.
-5. On exit, Ctrl-C or SIGTERM it stops Obsidian and removes the temp folder. With `--keep`, only the profile is removed and the vault path is printed.
+5. On exit, Ctrl-C or SIGTERM it stops Obsidian, copies every `Manual tests/` note you changed back to `test/manual/` (so your ticks and notes are kept; it prints which), and removes the temp folder. With `--keep`, only the profile is removed and the vault path is printed.
+
+### Manual test checklists
+
+Put a checklist for a manual test (for example a spec's smoke test) into `test/manual/` as a Markdown note. Tick it off inside the `live:open` vault; your changes land in `test/manual/` when you quit, ready to review and commit. Notes you delete or add in the vault are not copied back. Don't edit the same file in `test/manual/` while a session runs: the quit overwrites it with the vault copy.
 
 Your real Obsidian profile, vault list and vaults are never read or written. A running Obsidian keeps running: the single-instance lock is per profile.
 
