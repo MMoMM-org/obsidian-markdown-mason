@@ -126,6 +126,7 @@ The original German design briefing for the project is preserved at
 - [Troubleshooting](docs/troubleshooting.md)
 - [Commands Reference](docs/commands-reference.md)
 - [Release process](docs/RELEASE.md)
+- [Live testing (development)](docs/live-testing.md)
 - [Writing a Markdown Mason script](docs/SCRIPT_AUTHORING.md)
 <!-- doc-product:documentation:end -->
 

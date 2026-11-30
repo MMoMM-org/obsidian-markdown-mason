@@ -10,6 +10,8 @@
 		"build:catalog": "node catalog/build-catalog.mjs",
 		"test": "vitest run",
 		"test:watch": "vitest",
+		"live:open": "vite-node scripts/live-open.ts --",
+		"vault:seed": "vite-node scripts/seed-test-vault.ts --",
 		"lint": "eslint src/",
 		"check:manifest": "node scripts/check-manifest.mjs",
 		"compliance": "vitest run test/compliance.test.ts"
@@ -42,6 +44,7 @@
 		"tslib": "2.4.0",
 		"typescript": "^5.8.3",
 		"typescript-eslint": "^8.61.1",
+		"vite-node": "6.0.0",
 		"vitest": "^4.1.12"
 	}
 }

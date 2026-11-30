@@ -119,6 +119,9 @@ to work until they enable an updated version; `data.json` is unaffected.
 
 ## Dev loop (local catalog override)
 
+> Sample notes for the dev vault (`npm run vault:seed`) and a throw-away, isolated
+> Obsidian on the current build (`npm run live:open`): see [Live testing](live-testing.md).
+
 During development, `__MASON_DEV__` is set to `"true"` by the esbuild config, so
 `buildCatalogSource()` uses `DevDirAdapter` (reads a local catalog directory)
 instead of the network adapter. The dev catalog directory is the output of
