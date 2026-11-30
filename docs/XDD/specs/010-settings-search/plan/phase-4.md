@@ -72,7 +72,7 @@ Makes the release correct and honest (version floor, lint, docs) and proves the 
   4. Validate: Doc check passes; links resolve.
   5. Success: Docs describe the new layout and the correct version `[ref: PRD/F10.1]`; release notes mention the minimum version and search `[ref: PRD/F7.3]`
 
-- [ ] **T4.4 End-to-end smoke test in Obsidian** `[activity: validate]`
+- [x] **T4.4 End-to-end smoke test in Obsidian** `[activity: validate]`
 
   Depends on T4.1–T4.3. Run by the user in host Obsidian ≥ 1.13.1: `npm run dev` watcher plus `npm run live:open` (throw-away Obsidian, docs/live-testing.md). Checklist: `test/manual/Spec 010 smoke test.md` (seeded into the vault, ticks copied back on quit). Never `npm run build` here.
 
@@ -90,6 +90,8 @@ Makes the release correct and honest (version floor, lint, docs) and proves the 
   3. Implement: Fix any defect found as its own `fix:` commit with a regression test. Record observed search-result navigation behaviour (closing the PRD open question) in the spec README decisions log.
   4. Validate: Every checklist row passes, or a deviation is documented and approved.
   5. Success: Adoption and engagement KPIs met (100% of targets findable) `[ref: PRD/Success Metrics/Key Performance Indicators]`; sub-page navigation confirmed `[ref: PRD/Open Questions]`
+
+  **Result (2026-11-30):** User ran the checklist in host Obsidian; every row passed except the upgrade row, which was not run manually (no 0.9.4 data.json at hand after a disk problem). Approved deviation D-5: the upgrade row is covered by `test/ui/settingsTab.test.ts` ("MasonSettingTab — 0.9.4 data.json"), which loads a 0.9.4 blob through the real plugin and asserts every stored value unchanged plus the scripts namespace intact after a settings write. No defects found, no `fix:` commits. Search results land on the matching setting, including rows on the Scripts and Commands sub-pages.
 
 - [ ] **T4.5 Final validation** `[activity: validate]`
 

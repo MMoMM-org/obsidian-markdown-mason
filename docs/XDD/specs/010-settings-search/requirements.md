@@ -280,8 +280,8 @@ Mason collects no usage telemetry by design, and this spec does not add any. Suc
 - [x] Scripts presentation: native list, one row per script (decided 2026-11-21).
 - [x] Layout: general settings at the top, Format selection and Advanced as groups, Scripts and Commands as sub-pages (decided 2026-11-21).
 - [x] Doc and lint drift: in scope (decided 2026-11-21).
-- [ ] Where plugin identity (version and Documentation link, Feature 9) is shown, for example a description line or a final row: to be settled in the SDD within the style-guide constraint.
-- [ ] Exactly how search results display and navigate into sub-pages on the current Obsidian: to be confirmed in the manual smoke test. The docs don't describe it.
+- [x] Where plugin identity (version and Documentation link, Feature 9) is shown: a Documentation action row at the end of Advanced (SDD ADR-3).
+- [x] How search results navigate into sub-pages: a hit lands on the setting, Scripts and Commands sub-page rows included (confirmed in the T4.4 smoke test, 2026-11-30).
 
 ---
 

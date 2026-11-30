@@ -8,7 +8,7 @@
 | **Current Phase** | Implementing |
 | **Decomposition tier** | Incremental |
 | **Model tier** | frontier |
-| **Last Updated** | 2026-11-21 |
+| **Last Updated** | 2026-11-30 |
 
 ## Documents
 
@@ -44,6 +44,7 @@
 | 2026-11-21 | Phase 2 drift check: update spec + add T2.6 | Drift and alignment checks: 0 FAIL. The SDD was updated for the approved review refinements (scriptsCache deps/getters/buildOfflineScriptItems, new scriptLifecycleOps block noting setRerender is registered by buildLifecycleOps and it must be built once, ScriptsPageState, rowName params, commandsPage types, a Build Commands page algorithm, Name (id) rule, split aliases, row DOM details, cache guards, D-3 trace cleanup). T2.6 added: iterative row-name disambiguation, plus tests for search by description and row removal on refresh. D-3 recorded (no generation guard). |
 | 2026-11-21 | T4.1 pulled forward into Phase 3 (D-4) | The declarative tab calls SettingTab.update(), which lint rejects below minAppVersion 1.13.0; T4.1 (minAppVersion 1.13.1 + compliance test) committed first in d660bea. |
 | 2026-11-21 | Phase 3 drift check: update spec + add T3.5 | Drift 0 FAIL / 7 WARN, all SDD text lagging approved code; SDD updated. T3.4 validation found partial alias-uniqueness coverage and a triplicated Active-or-no-op resolver; T3.5 added a whole-tree alias test (script-id aliases exempt) and buildScriptFnResolver. Phase 3 closed at 0e2e236: 2101 tests, tsc and lint clean. |
+| 2026-11-30 | T4.4 smoke test passed; deviation D-5 | User ran `test/manual/Spec 010 smoke test.md` in host Obsidian: all rows pass, no defects. Search-result navigation (PRD open question): a hit lands on the setting, sub-page rows (Scripts, Commands) included. D-5: the 0.9.4 data.json upgrade row was not run manually (disk problem); user approved relying on the automated upgrade test in test/ui/settingsTab.test.ts. |
 
 ## Context
 
