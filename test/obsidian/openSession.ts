@@ -129,7 +129,7 @@ export async function openForInspection(argv: readonly string[]): Promise<void> 
 /** What "Browse official" will read in this session. */
 function catalogNote(catalogDir: string | null, build: "dev" | "production"): string {
 	if (build === "production") return `production build: the pinned online catalog${catalogDir === null ? "" : ` (${DEV_CONFIG} is ignored)`}`;
-	if (catalogDir === null) return `no ${DEV_CONFIG}: "Browse official" needs MASON_DEV_DIR in a dev build`;
+	if (catalogDir === null) return `no ${DEV_CONFIG}: without MASON_DEV_DIR this dev build falls back to offline stubs`;
 	return `${DEV_CONFIG} -> ${catalogDir}`;
 }
 
