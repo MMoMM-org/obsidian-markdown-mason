@@ -74,7 +74,7 @@ Makes the release correct and honest (version floor, lint, docs) and proves the 
 
 - [ ] **T4.4 End-to-end smoke test in Obsidian** `[activity: validate]`
 
-  Depends on T4.1–T4.3. Run by the user in host Obsidian ≥ 1.13.1 via `npm run dev` (Markdown Mason dev loop, `.mason-dev.json`). Never `npm run build` here.
+  Depends on T4.1–T4.3. Run by the user in host Obsidian ≥ 1.13.1: `npm run dev` watcher plus `npm run live:open` (throw-away Obsidian, docs/live-testing.md). Checklist: `test/manual/Spec 010 smoke test.md` (seeded into the vault, ticks copied back on quit). Never `npm run build` here.
 
   1. Prime: PRD Success Metrics / Tracking Requirements; the PRD's open question on search navigation `[ref: PRD/Open Questions]`
   2. Test (checklist, record pass/fail per row in the phase file):
