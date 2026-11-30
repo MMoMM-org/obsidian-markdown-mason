@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { CdpClient, connectWebSocket, listTargets, pickWorkspaceTarget, showsVaultChooser, type CdpTarget } from "./cdp";
 import { configProblem, resolveLiveConfig } from "./config";
 import { createEmergencyCleanup } from "./emergency";
+import { manualNoteFiles, writeBackManualNotes } from "./manualNotes";
 import { OPEN_USAGE, parseOpenArgs } from "./openArgs";
 import { buildKind, catalogDirFor, checkDataFile, createTempSession, DEV_CONFIG, PLUGIN_ID, PLUGIN_ID_JS, removableDirs } from "./session";
 import { versionProblem } from "./version";
@@ -52,7 +53,16 @@ export async function openForInspection(argv: readonly string[]): Promise<void> 
 	const dataFile = options.data === null ? null : await checkDataFile(options.data, process.env["INIT_CWD"] ?? process.cwd());
 	const catalogDir = catalogDirFor(REPO_ROOT, options, existsSync);
 
-	const session = await createTempSession({ pluginDir: config.pluginDir, empty: options.empty, catalogDir, dataFile });
+	const manualDir = path.join(REPO_ROOT, "test", "manual");
+	const manual = manualNoteFiles(manualDir);
+	const session = await createTempSession({ pluginDir: config.pluginDir, empty: options.empty, catalogDir, dataFile, manual });
+	let savedBack = false;
+	// Once, after Obsidian stopped and before the temp dirs go: ticks survive.
+	const saveManualNotes = (): void => {
+		if (savedBack) return;
+		savedBack = true;
+		for (const name of writeBackManualNotes(session.root, manualDir, manual)) say(`saved your changes to test/manual/${name}`);
+	};
 	const logFile = path.join(tmpdir(), `mason-live-open-${new Date().toISOString().replace(/[:.]/g, "-")}.log`);
 	const log = createWriteStream(logFile);
 	let child: ChildProcess | null = null;
@@ -62,6 +72,7 @@ export async function openForInspection(argv: readonly string[]): Promise<void> 
 	const unregister = emergency.register({
 		kill: () => {
 			if (child && !hasExited(child)) child.kill("SIGKILL");
+			saveManualNotes();
 		},
 		dirs,
 	});
@@ -69,6 +80,7 @@ export async function openForInspection(argv: readonly string[]): Promise<void> 
 		try {
 			cdp?.close();
 			if (child) await stopProcess(child);
+			saveManualNotes();
 			log.end();
 			for (const dir of dirs) await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 		} finally {
