@@ -806,7 +806,7 @@ N/A: single plugin process.
 - [x] WHEN the splash requests Scripts, THE SYSTEM SHALL call `openPagePath(manifest.id, ["Scripts"])` if available, else `openTabById(manifest.id)`.
 
 **Version and tooling (PRD Features 7, 10)**
-- [ ] THE SYSTEM SHALL declare `minAppVersion` 1.13.1, keep existing `versions.json` entries, and pass lint with `obsidianmd/prefer-setting-definitions` enabled.
+- [x] THE SYSTEM SHALL declare `minAppVersion` 1.13.1, keep existing `versions.json` entries, and pass lint with `obsidianmd/prefer-setting-definitions` enabled.
 
 **Identity (PRD Feature 9)**
 - [x] THE SYSTEM SHALL end the Advanced group with a "Documentation" action row whose desc contains the manifest version, and which opens REPO_URL.

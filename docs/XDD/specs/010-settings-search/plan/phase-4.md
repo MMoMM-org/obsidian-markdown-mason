@@ -1,6 +1,6 @@
 ---
 title: "Phase 4: Release hygiene and end-to-end validation"
-status: in_progress
+status: completed
 version: "1.0"
 phase: 4
 ---
@@ -93,10 +93,12 @@ Makes the release correct and honest (version floor, lint, docs) and proves the 
 
   **Result (2026-11-30):** User ran the checklist in host Obsidian; every row passed except the upgrade row, which was not run manually (no 0.9.4 data.json at hand after a disk problem). Approved deviation D-5: the upgrade row is covered by `test/ui/settingsTab.test.ts` ("MasonSettingTab — 0.9.4 data.json"), which loads a 0.9.4 blob through the real plugin and asserts every stored value unchanged plus the scripts namespace intact after a settings write. No defects found, no `fix:` commits. Search results land on the matching setting, including rows on the Scripts and Commands sub-pages.
 
-- [ ] **T4.5 Final validation** `[activity: validate]`
+- [x] **T4.5 Final validation** `[activity: validate]`
 
   Run the full CI-equivalent check: `npx tsc -noEmit -skipLibCheck && npm run lint && npm test && npm run check:manifest`.
   - Run `/validate` for spec 010 (drift between SDD and code).
   - Confirm every PRD acceptance criterion is ticked by a task, and update the spec README (phase → Ready).
   - Open the PR on branch `spec/010-settings-search-impl` (per the branch-name convention), with release notes in the `feat:` message.
   - After release, run `/obsidian-eval` to confirm the scorecard no longer lists the `getSettingDefinitions()` warning (Business Impact KPI).
+
+  **Result (2026-11-30):** tsc, lint, 2272 tests and check:manifest pass. `/validate 010` drift: 0 FAIL; all 38 PRD criteria mapped to tasks, code and tests (F1.3 by the T4.4 smoke only, F3.5 by the shared-settings-object tests plus smoke). SDD "Version and tooling" criterion ticked. Release notes: the closing commit is a user-facing `feat(settings):` commit, because PRs merge with merge commits and the minAppVersion bump is a `build:` commit. Branch renamed to `spec/010-settings-search-impl`. Open after release: `/obsidian-eval`.
