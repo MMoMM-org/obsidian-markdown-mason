@@ -106,4 +106,36 @@ npm run live:open -- --help
 
 ### Code
 
-`scripts/live-open.ts` → `test/obsidian/openSession.ts` (launch, kept thin and untested). Arguments, config, the temp-folder plan, the profile registry, the CDP client, the version check and cleanup are separate modules in `test/obsidian/`, unit-tested in `npm test`. `scripts/seed-test-vault.ts` → `test/devvault/` (plan, fs layer and the seed notes), also unit-tested. Both scripts run through `vite-node`.
+`scripts/live-open.ts` → `test/obsidian/openSession.ts` → `test/obsidian/launch.ts` (the launch, shared with `docs:screenshots`; both kept thin and untested). Arguments, config, the temp-folder plan, the profile registry, the CDP client, the version check and cleanup are separate modules in `test/obsidian/`, unit-tested in `npm test`. `scripts/seed-test-vault.ts` → `test/devvault/` (plan, fs layer and the seed notes), also unit-tested. Both scripts run through `vite-node`.
+
+## `npm run docs:screenshots`
+
+Retakes the settings screenshots of the user docs in a throw-away Obsidian, with the same isolated launch as `live:open` (temp profile, temp vault, your Obsidian untouched).
+
+| Shot | File | Shows | Used in |
+|------|------|-------|---------|
+| `scripts` | `assets/settings-scripts.png` | **Settings → Markdown Mason → Scripts**: the four official scripts, three active, one disabled | `docs/usage.md` |
+| `commands` | `assets/settings-commands.png` | **Settings → Markdown Mason → Commands**: the enabled scripts, `perplexity-app` with a command name and its toggle on | `docs/commands-reference.md` |
+
+What it does:
+
+1. Launches Obsidian on an empty temp vault with `.mason-dev.json` pointing at the repo's `catalog/dist` (it stops when `catalog/dist/index.json` is missing, and when `main.js` is a production build, which would read the online catalog).
+2. Installs the scripts through the plugin's own code, the path **Browse official** takes: `lifecycleController.enableOfficial(id)` for each official script (record, disclosure, materialize). The disclosure is answered "enable" for the run only. Then one script is disabled again and one command record gets a name and `command: true`. The list is `SCRIPT_SETUP` in `test/obsidian/docShots.ts`.
+3. Switches to the light theme (Obsidian's default, Moonstone).
+4. Per shot: opens the sub-page with `app.setting.openPagePath("markdown-mason", [page])`, waits until the page's rows are rendered (no fixed sleep), hides the caret and tooltips, and captures the settings window over CDP. Obsidian 1.15 opens the settings in a window of their own; it is found among the CDP targets by a mark on its `<html>`.
+5. The viewport is fixed at 1060 × 720 CSS px with device scale factor 1, so the images are the same size on every Mac. The picture is the settings content pane, cut 24 px below the last row: about 810 px wide. Each file is written to a temp name and renamed, so a failed shot never leaves a broken image.
+6. Stops Obsidian and removes the temp folder, also on Ctrl-C or a failure.
+
+It exits with code 1 when a shot fails; the other shots are still taken.
+
+```bash
+npm run dev                                                 # in another terminal; a dev build
+npm run docs:screenshots                                    # both shots into assets/
+npm run docs:screenshots -- --only scripts                  # one shot (comma list for several)
+npm run docs:screenshots -- --out "$TMPDIR/mason-shots"     # somewhere else, to compare first
+MASON_PLUGIN_DIR=../other-checkout npm run docs:screenshots # another build
+```
+
+`--out` is resolved against the directory you ran `npm` from. Prerequisites and environment variables are those of `live:open`. Look at the images before you commit them.
+
+Code: `scripts/docs-screenshots.ts` → `test/obsidian/docScreenshots.ts` (thin, untested). The shot list, the script setup, the arguments, the clip math and the PNG size check are in `test/obsidian/docShots.ts`, unit-tested in `npm test`. Ported in a cut-down form from obsidian-manabi's `docs:screenshots`.
