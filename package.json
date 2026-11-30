@@ -12,6 +12,7 @@
 		"test:watch": "vitest",
 		"live:open": "vite-node scripts/live-open.ts --",
 		"vault:seed": "vite-node scripts/seed-test-vault.ts --",
+		"docs:screenshots": "vite-node scripts/docs-screenshots.ts --",
 		"lint": "eslint src/",
 		"check:manifest": "node scripts/check-manifest.mjs",
 		"compliance": "vitest run test/compliance.test.ts"
