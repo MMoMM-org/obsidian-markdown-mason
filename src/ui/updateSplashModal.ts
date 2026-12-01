@@ -11,7 +11,7 @@
 //
 // Content is DERIVED, never hand-maintained (spec 009): the "### Features" and
 // "### Bug Fixes" bullets of this version's CHANGELOG.md section, baked in at
-// build time, plus the updatable-script count and a route into the Scripts tab. Detection +
+// build time, plus the updatable-script count and a route into the Scripts page. Detection +
 // version persistence live in main.ts (_maybeShowUpdateSplash); this modal is
 // presentation only.
 //
@@ -97,7 +97,8 @@ export class UpdateSplashModal extends Modal {
 		});
 
 		// Preference toggle — mirrors settings.showUpdateSplash. onChange persists
-		// via the injected callback; the General settings tab carries the same gate.
+		// via the injected callback; "Show update notes" on the main settings page
+		// carries the same gate.
 		new Setting(contentEl)
 			.setName("Show update notes on new versions")
 			.addToggle((toggle) => {
