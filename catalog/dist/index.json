@@ -5,7 +5,7 @@
 		"perplexity-app": {
 			"id": "perplexity-app",
 			"version": 4,
-			"checksum": "sha256:a00c7311da065e0124dc2acf5bcaee5cc3670b2310e6a991266162bc03cfeaa4",
+			"checksum": "sha256:cdc0b360aa49f18e2dd24af7d877061ec3fd70f43baf8f4b31a7fbcd3156403d",
 			"path": "perplexity-app.cjs",
 			"name": "Perplexity app",
 			"description": "Convert a Perplexity app copy-paste into a structured note with cascaded headings and filed footnotes."
@@ -13,7 +13,7 @@
 		"perplexity-web-download": {
 			"id": "perplexity-web-download",
 			"version": 4,
-			"checksum": "sha256:342ee908151618a39d336a908f14afc615f895887e163e06b100c8356dff872e",
+			"checksum": "sha256:916bf9b468855398bd881837100f16605a70fab3efb70d08a2af82db9eb15a40",
 			"path": "perplexity-web-download.cjs",
 			"name": "Perplexity web download",
 			"description": "Convert a Perplexity web-download copy-paste into a structured note with cascaded headings and filed footnotes."
@@ -21,7 +21,7 @@
 		"perplexity-web": {
 			"id": "perplexity-web",
 			"version": 4,
-			"checksum": "sha256:e799148b6efdd061fbd672e2e55695948df1bd46f95c4e3d081b1b323d3c72e2",
+			"checksum": "sha256:c02ad948bccdd73292c7e39f9a67e202dd4f32dd5d7719643bc0ca4051bb9c18",
 			"path": "perplexity-web.cjs",
 			"name": "Perplexity web",
 			"description": "Convert a Perplexity web copy-paste into a structured note with cascaded headings and filed footnotes."

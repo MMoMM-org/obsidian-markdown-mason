@@ -120,6 +120,51 @@ function stripTrailingSlash(pathname) {
   return pathname;
 }
 
+// src/core/resourcesHeading.ts
+function parseAtxHeading(line) {
+  const m = /^(#{1,6})[ \t]+(.+?)[ \t]*$/.exec(line);
+  if (m === null) return null;
+  return { level: m[1].length, text: m[2] };
+}
+function resourcesSectionName(setting) {
+  const name = setting.trim().replace(/^#{1,6}[ \t]*/, "").trim();
+  return name === "" ? "Resources" : name;
+}
+function resourcesCreateHeading(setting) {
+  const heading = parseAtxHeading(setting.trim());
+  if (heading !== null) {
+    return `${"#".repeat(heading.level)} ${heading.text}`;
+  }
+  return `## ${resourcesSectionName(setting)}`;
+}
+function findResourcesSectionByName(lines, name, docLength) {
+  let level = 0;
+  let sectionFrom = 0;
+  let inSection = false;
+  let offset = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const lineLen = line.length + 1;
+    if (!inSection) {
+      const heading2 = parseAtxHeading(line);
+      if (heading2 !== null && heading2.text === name) {
+        inSection = true;
+        level = heading2.level;
+        sectionFrom = offset;
+      }
+      offset += lineLen;
+      continue;
+    }
+    const heading = parseAtxHeading(line);
+    if (heading !== null && heading.level <= level) {
+      return { from: sectionFrom, to: offset, level };
+    }
+    offset += lineLen;
+  }
+  if (!inSection) return null;
+  return { from: sectionFrom, to: Math.min(offset, docLength), level };
+}
+
 // src/core/footnotes.ts
 function resolveFootnoteIdentity(incoming, existing) {
   const maxStart = existing.reduce((m, e) => Math.max(m, e.id), 0);
@@ -201,36 +246,15 @@ function compactRefDefinitions(newRefs) {
 function moveToResources(ctx, defs) {
   if (defs.length === 0) return [];
   const { doc, settings } = ctx;
-  const headingLine = `## ${settings.resourcesName}`;
-  const insertOffset = findSectionInsertOffset(doc, headingLine);
-  if (insertOffset === null) {
-    return [buildNoteEndInsert(doc, headingLine, defs)];
+  const section = findResourcesSectionByName(
+    doc.split("\n"),
+    resourcesSectionName(settings.resourcesName),
+    doc.length
+  );
+  if (section === null) {
+    return [buildNoteEndInsert(doc, resourcesCreateHeading(settings.resourcesName), defs)];
   }
-  return [buildSectionAppend(insertOffset, defs)];
-}
-function findSectionInsertOffset(doc, headingLine) {
-  const lines = doc.split("\n");
-  let inSection = false;
-  let offset = 0;
-  let sectionEndOffset = null;
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (!inSection) {
-      if (line === headingLine) {
-        inSection = true;
-      }
-      offset += line.length + 1;
-      continue;
-    }
-    if (line.startsWith("## ")) {
-      sectionEndOffset = offset;
-      break;
-    }
-    offset += line.length + 1;
-    sectionEndOffset = offset;
-  }
-  if (!inSection) return null;
-  return Math.min(sectionEndOffset, doc.length);
+  return [buildSectionAppend(section.to, defs)];
 }
 function buildSectionAppend(offset, defs) {
   const sep = defs.some((d) => d.includes("\n")) ? "\n\n" : "\n";
