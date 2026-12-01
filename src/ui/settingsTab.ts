@@ -8,7 +8,7 @@ import { buildRequireFn, buildScriptFnResolver, resolveScriptsDir } from "../scr
 import { debug, setDebugLogging } from "../core/debug";
 import { buildCommandsPage } from "./commandsPage";
 import type { CommandManagerPort, CommandPageDeps } from "./commandsPage";
-import { buildDocumentationRow } from "./pluginIdentity";
+import { buildBrandHeaderRow, buildDocumentationRow } from "./pluginIdentity";
 import { buildLifecycleOps } from "./scriptLifecycleOps";
 import { ScriptsCache } from "./scriptsCache";
 import { buildScriptsPage } from "./scriptsPage";
@@ -56,12 +56,15 @@ export interface MasonPlugin extends Plugin {
 // - No default hotkeys are registered.
 // ---------------------------------------------------------------------------
 
+/** Lucide icon of the tab in the settings sidebar (#57): a mason builds walls. */
+const SIDEBAR_ICON = "brick-wall";
+
 /**
  * Settings tab for Markdown Mason.
  *
  * Thin on purpose: the main page is assembled by buildMainPageItems from the
- * fixed settings, the Scripts page, the Commands page and the Documentation
- * row. The tab adds what only it can provide:
+ * brand header, the fixed settings, the Scripts page, the Commands page and
+ * the Documentation row. The tab adds what only it can provide:
  *
  *   - control values are read and written through settingsControlStore and
  *     always persisted with plugin.saveSettings() — never with the base
@@ -80,6 +83,7 @@ export class MasonSettingTab extends PluginSettingTab {
 
 	constructor(app: App, plugin: MasonPlugin) {
 		super(app, plugin);
+		this.icon = SIDEBAR_ICON;
 		this._plugin = plugin;
 
 		this.scripts = new ScriptsCache({
@@ -117,6 +121,7 @@ export class MasonSettingTab extends PluginSettingTab {
 			scriptsPage: buildScriptsPage(this.scripts, this._lifecycleOps),
 			commandsPage: buildCommandsPage(this.scripts, this._commandPageDeps),
 			identityRow: buildDocumentationRow(this._plugin.manifest),
+			headerRow: buildBrandHeaderRow(this._plugin.manifest),
 		});
 	}
 

@@ -54,7 +54,7 @@ import { DEFAULT_SETTINGS } from "../../src/core/types";
 import type { MasonSettings } from "../../src/core/types";
 import type { LifecycleState } from "../../src/scripts/lifecycle";
 import { buildCommandsPage } from "../../src/ui/commandsPage";
-import { buildDocumentationRow, REPO_URL } from "../../src/ui/pluginIdentity";
+import { buildBrandHeaderRow, buildDocumentationRow, REPO_URL } from "../../src/ui/pluginIdentity";
 import { buildScriptsPage } from "../../src/ui/scriptsPage";
 import { FIXED_KEYS, readControl } from "../../src/ui/settingsControlStore";
 import { buildMainPageItems } from "../../src/ui/settingsDefinitions";
@@ -134,7 +134,12 @@ describe("MasonSettingTab — getSettingDefinitions", () => {
 		expect(controls(walk(tab.getSettingDefinitions()))).toHaveLength(18);
 	});
 
-	it("assembles buildMainPageItems from the real Scripts page, Commands page and Documentation row", async () => {
+	it("shows the Lucide brick-wall icon in the settings sidebar", () => {
+		const { tab } = makeTab();
+		expect(tab.icon).toBe("brick-wall");
+	});
+
+	it("assembles buildMainPageItems from the brand header, the real Scripts page, Commands page and Documentation row", async () => {
 		const { tab, plugin } = makeTab({ scripts: TWO_SCRIPTS });
 		await tab.scripts.refresh();
 		const unusedOps = {} as Parameters<typeof buildScriptsPage>[1];
@@ -144,6 +149,7 @@ describe("MasonSettingTab — getSettingDefinitions", () => {
 			scriptsPage: buildScriptsPage(tab.scripts, unusedOps),
 			commandsPage: buildCommandsPage(tab.scripts, unusedDeps),
 			identityRow: buildDocumentationRow(plugin.manifest),
+			headerRow: buildBrandHeaderRow(plugin.manifest),
 		});
 
 		expect(outline(tab.getSettingDefinitions())).toEqual(outline(expected));

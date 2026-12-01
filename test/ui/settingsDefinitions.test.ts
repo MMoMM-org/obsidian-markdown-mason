@@ -27,7 +27,7 @@ import {
 	type MainPageParts,
 } from "../../src/ui/settingsDefinitions";
 import { FIXED_KEYS, type FixedKey } from "../../src/ui/settingsControlStore";
-import { buildDocumentationRow } from "../../src/ui/pluginIdentity";
+import { buildBrandHeaderRow, buildDocumentationRow } from "../../src/ui/pluginIdentity";
 import { controls, search, walk, type DefinitionNode } from "./helpers/definitionTree";
 
 // ---------------------------------------------------------------------------
@@ -46,12 +46,14 @@ const MANIFEST: PluginManifest = {
 
 const SCRIPTS_PAGE: SettingDefinitionPage = { type: "page", name: "Scripts", items: [] };
 const COMMANDS_PAGE: SettingDefinitionPage = { type: "page", name: "Commands", items: [] };
+const HEADER_ROW = buildBrandHeaderRow(MANIFEST);
 
 function buildTree(): SettingDefinitionItem<FixedKey>[] {
 	return buildMainPageItems({
 		scriptsPage: SCRIPTS_PAGE,
 		commandsPage: COMMANDS_PAGE,
 		identityRow: buildDocumentationRow(MANIFEST, () => {}),
+		headerRow: HEADER_ROW,
 	});
 }
 
@@ -278,9 +280,10 @@ describe("buildMainPageItems — controls", () => {
 // ---------------------------------------------------------------------------
 
 describe("buildMainPageItems — main-page order", () => {
-	it("lays out the top level as 4 bare controls, 2 pages, then 6 sibling groups", () => {
+	it("lays out the top level as the brand header, 4 bare controls, 2 pages, then 6 sibling groups", () => {
 		const topLevel = flatTree().filter((entry) => entry.path.length === 0);
 		expect(topLevel.map((entry) => `${entry.type}:${entry.name}`)).toEqual([
+			"render:Markdown Mason",
 			"control:Resources section heading",
 			"control:Show update notes",
 			"control:Numeric-only footnotes",
@@ -296,10 +299,11 @@ describe("buildMainPageItems — main-page order", () => {
 		]);
 	});
 
-	it("passes the injected pages through untouched", () => {
+	it("passes the injected header and pages through untouched", () => {
 		const tree = buildTree();
-		expect(tree[4]).toBe(SCRIPTS_PAGE);
-		expect(tree[5]).toBe(COMMANDS_PAGE);
+		expect(tree[0]).toBe(HEADER_ROW);
+		expect(tree[5]).toBe(SCRIPTS_PAGE);
+		expect(tree[6]).toBe(COMMANDS_PAGE);
 	});
 
 	it("puts every control in the group today's settings tab shows it under", () => {
@@ -323,7 +327,7 @@ describe("buildMainPageItems — main-page order", () => {
 	it("ends Advanced with Debug logging followed by the injected Documentation row", () => {
 		const identityRow = buildDocumentationRow(MANIFEST, () => {});
 		const flat = walk(
-			buildMainPageItems({ scriptsPage: SCRIPTS_PAGE, commandsPage: COMMANDS_PAGE, identityRow }),
+			buildMainPageItems({ scriptsPage: SCRIPTS_PAGE, commandsPage: COMMANDS_PAGE, identityRow, headerRow: HEADER_ROW }),
 		);
 		const advanced = flat.filter((entry) => entry.path[0] === "Advanced");
 		expect(advanced.map((entry) => `${entry.type}:${entry.name}`)).toEqual([

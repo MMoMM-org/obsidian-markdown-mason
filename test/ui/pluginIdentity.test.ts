@@ -9,8 +9,9 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import type { PluginManifest } from "obsidian";
-import { buildDocumentationRow, parseAuthorName, REPO_URL } from "../../src/ui/pluginIdentity";
+import type { PluginManifest, Setting as ObsidianSetting, SettingGroup } from "obsidian";
+import { Setting, type MockHTMLElement } from "../__mocks__/obsidian";
+import { buildBrandHeaderRow, buildDocumentationRow, parseAuthorName, REPO_URL, TAGLINE } from "../../src/ui/pluginIdentity";
 
 function makeManifest(overrides?: Partial<PluginManifest>): PluginManifest {
 	return {
@@ -140,5 +141,76 @@ describe("buildDocumentationRow — hostile manifest strings", () => {
 	it("leaves the row name untouched by manifest content", () => {
 		const row = buildDocumentationRow(makeManifest({ name: "<script>x</script>" }));
 		expect(row.name).toBe("Documentation");
+	});
+});
+
+// ---------------------------------------------------------------------------
+// Brand header (#57) — the first row of the main settings page
+// ---------------------------------------------------------------------------
+
+/** Direct children of a mock element (its child list is private). */
+function childrenOf(el: MockHTMLElement): MockHTMLElement[] {
+	return (el as unknown as { _children: MockHTMLElement[] })._children;
+}
+
+/** Renders the header row into a mock Setting pre-filled the way Obsidian fills a render row. */
+function renderHeader(manifest: PluginManifest): { setting: Setting; result: unknown } {
+	const row = buildBrandHeaderRow(manifest);
+	const setting = new Setting(null).setName(row.name).setDesc(row.desc as string);
+	const result = row.render(setting as unknown as ObsidianSetting, {} as SettingGroup);
+	return { setting, result };
+}
+
+describe("buildBrandHeaderRow — definition", () => {
+	it("is a render row named after the plugin, with the tagline as desc", () => {
+		const row = buildBrandHeaderRow(makeManifest());
+		expect(row.name).toBe("Markdown Mason");
+		expect(row.desc).toBe(TAGLINE);
+		expect(TAGLINE).toBe("Solid formatting, block by block.");
+		expect(typeof row.render).toBe("function");
+	});
+
+	it("is excluded from settings search (the Documentation row is the search target)", () => {
+		const row = buildBrandHeaderRow(makeManifest());
+		expect(row.searchable).toBe(false);
+		expect(row.aliases).toBeUndefined();
+	});
+});
+
+describe("buildBrandHeaderRow — render", () => {
+	it("returns undefined, never a value Obsidian would call as cleanup", () => {
+		expect(renderHeader(makeManifest()).result).toBeUndefined();
+	});
+
+	it("marks the row as the brand header", () => {
+		expect(renderHeader(makeManifest()).setting.settingEl._hasClass("mason-settings-header")).toBe(true);
+	});
+
+	it("appends version, author and a Documentation link after the plugin name", () => {
+		const { setting } = renderHeader(makeManifest({ author: "Marcus Breiden <m@example.com>" }));
+		expect(setting.nameEl._text).toBe("Markdown Mason");
+		const parts = childrenOf(setting.nameEl).map((child) => child._text);
+		expect(parts).toEqual(["v1.2.3", "·", "Marcus Breiden", "·", "Documentation"]);
+	});
+
+	it("links Documentation to the repository in a new browser context", () => {
+		const { setting } = renderHeader(makeManifest());
+		const link = childrenOf(setting.nameEl).find((child) => child.tagName === "a");
+		expect(link?._text).toBe("Documentation");
+		expect(link?._attr("href")).toBe(REPO_URL);
+		expect(link?._attr("target")).toBe("_blank");
+		expect(link?._attr("rel")).toBe("noopener noreferrer");
+	});
+
+	it("drops the author part when the manifest has no author", () => {
+		const { setting } = renderHeader(makeManifest({ author: "" }));
+		expect(childrenOf(setting.nameEl).map((child) => child._text)).toEqual(["v1.2.3", "·", "Documentation"]);
+	});
+
+	it("keeps manifest strings as plain text, never markup", () => {
+		const { setting } = renderHeader(makeManifest({ version: "<b>9</b>", author: "<img src=x onerror=alert(1)>" }));
+		const parts = childrenOf(setting.nameEl);
+		expect(parts[0]?._text).toBe("v<b>9</b>");
+		expect(parts.every((child) => child.tagName === "span" || child.tagName === "a")).toBe(true);
 	});
 });
