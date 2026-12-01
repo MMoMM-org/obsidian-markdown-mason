@@ -20,7 +20,9 @@ The transforms run as small **scripts** managed by the plugin — installed from
 reviewed library or imported from your own vault — not as loose files scattered through your
 notes.
 
-> **Status:** early (`v0.0.1`). Desktop-only; requires Obsidian `1.13.1` or newer.
+[![Latest release](https://img.shields.io/github/v/release/MMoMM-org/obsidian-markdown-mason?label=release)](https://github.com/MMoMM-org/obsidian-markdown-mason/releases/latest)
+
+> **Status:** Desktop-only; requires Obsidian `1.13.1` or newer.
 
 ## Features
 
