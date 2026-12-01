@@ -1,3 +1,9 @@
+## [0.10.0](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.9.4...0.10.0) (2026-12-01)
+
+### Features
+
+* **settings:** settings search finds every option and script (spec 010) ([#60](https://github.com/MMoMM-org/obsidian-markdown-mason/issues/60)) ([737ac57](https://github.com/MMoMM-org/obsidian-markdown-mason/commit/737ac570ae558d898d51dc372d31cd8c671c50a8))
+
 ## [0.9.4](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.9.3...0.9.4) (2026-11-21)
 
 ### Bug Fixes
