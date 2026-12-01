@@ -17,14 +17,13 @@ import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CdpClient, connectWebSocket, listTargets } from "./cdp";
-import { CONTENT_PAD, contentClip, DOC_SHOTS, parseShotArgs, pngSize, SCRIPT_SETUP, SHOT_WINDOW, SHOTS_USAGE, type DocShot, type Rect } from "./docShots";
+import { CONTENT_PAD, contentClip, DOC_SHOTS, jsLiteral, parseShotArgs, pngSize, SCRIPT_SETUP, SHOT_WINDOW, SHOTS_USAGE, type DocShot, type Rect } from "./docShots";
 import { launchObsidian, tryEvaluate, type LaunchedObsidian } from "./launch";
 import { catalogDirFor, PLUGIN_ID_JS } from "./session";
 import { waitFor } from "./wait";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const MARK = "data-mason-shot";
-const lit = (value: unknown): string => JSON.stringify(value);
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const say = (line: string): void => console.log(`[docs:screenshots] ${line}`);
 const message = (e: unknown): string => (e instanceof Error ? e.message : String(e));
@@ -78,7 +77,7 @@ async function setUpScripts(cdp: CdpClient): Promise<void> {
 			const plugin = app.plugins.plugins[${PLUGIN_ID_JS}];
 			const controller = plugin && plugin.lifecycleController;
 			if (!controller || !controller._d) return "the plugin has no lifecycleController (its script lifecycle did not initialise)";
-			const setup = ${lit(SCRIPT_SETUP)};
+			const setup = ${jsLiteral(SCRIPT_SETUP)};
 			const ask = controller._d.ask;
 			controller._d.ask = async () => "enable-session";
 			try {
@@ -100,7 +99,7 @@ async function setUpScripts(cdp: CdpClient): Promise<void> {
 }
 
 async function takeShot(obsidian: LaunchedObsidian, shot: DocShot, file: string): Promise<{ width: number; height: number }> {
-	await obsidian.cdp.evaluate(`(() => { app.setting.open(); app.setting.openPagePath(${PLUGIN_ID_JS}, [${lit(shot.page)}]); return true; })()`);
+	await obsidian.cdp.evaluate(`(() => { app.setting.open(); app.setting.openPagePath(${PLUGIN_ID_JS}, [${jsLiteral(shot.page)}]); return true; })()`);
 	const { client, owned } = await settingsWindow(obsidian);
 	try {
 		await client.send("Emulation.setDeviceMetricsOverride", { ...SHOT_WINDOW });
@@ -120,7 +119,7 @@ async function takeShot(obsidian: LaunchedObsidian, shot: DocShot, file: string)
 	} finally {
 		await client.send("Emulation.clearDeviceMetricsOverride").catch(() => undefined);
 		if (owned) client.close();
-		await obsidian.cdp.evaluate(`(() => { app.setting.close(); document.documentElement.removeAttribute(${lit(MARK)}); return true; })()`).catch(() => undefined);
+		await obsidian.cdp.evaluate(`(() => { app.setting.close(); document.documentElement.removeAttribute(${jsLiteral(MARK)}); return true; })()`).catch(() => undefined);
 	}
 }
 
@@ -141,7 +140,7 @@ async function settingsWindow(obsidian: LaunchedObsidian): Promise<{ client: Cdp
 					const el = s && [s.modalEl, s.containerEl].find((e) => e && e.isConnected && e.ownerDocument.querySelector(".modal.mod-settings"));
 					if (!el) return null;
 					const doc = el.ownerDocument;
-					doc.documentElement.setAttribute(${lit(MARK)}, ${lit(token)});
+					doc.documentElement.setAttribute(${jsLiteral(MARK)}, ${jsLiteral(token)});
 					return doc === document ? "main" : "other";
 				})()`,
 			),
@@ -154,9 +153,9 @@ async function settingsWindow(obsidian: LaunchedObsidian): Promise<{ client: Cdp
 				if (target.type !== "page" || target.webSocketDebuggerUrl === undefined || target.url.startsWith("devtools://")) continue;
 				const client = await connectWebSocket(target.webSocketDebuggerUrl, 3_000).then((t) => new CdpClient(t)).catch(() => null);
 				if (client === null) continue;
-				const mark = await tryEvaluate<string | null>(client, `document.documentElement.getAttribute(${lit(MARK)})`);
+				const mark = await tryEvaluate<string | null>(client, `document.documentElement.getAttribute(${jsLiteral(MARK)})`);
 				if (mark === token) {
-					await client.evaluate(`(() => { document.documentElement.removeAttribute(${lit(MARK)}); return true; })()`);
+					await client.evaluate(`(() => { document.documentElement.removeAttribute(${jsLiteral(MARK)}); return true; })()`);
 					return { client, owned: true };
 				}
 				client.close();
@@ -174,8 +173,8 @@ function pageReadySnippet(shot: DocShot): string {
 		if (!root) return false;
 		const names = [...root.querySelectorAll(".setting-item-name")].map((el) => (el.textContent || "").trim());
 		if (names.some((n) => n.startsWith("Loading"))) return false;
-		if (!names.includes(${lit(shot.marker)})) return false;
-		return ${lit(shot.rows)}.every((id) => names.some((n) => n === id || n.startsWith(id)));
+		if (!names.includes(${jsLiteral(shot.marker)})) return false;
+		return ${jsLiteral(shot.rows)}.every((id) => names.some((n) => n === id || n.startsWith(id)));
 	})()`;
 }
 

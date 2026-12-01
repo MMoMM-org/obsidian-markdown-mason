@@ -5,9 +5,23 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { deflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { contentClip, DOC_SHOTS, parseShotArgs, pngSize, SCRIPT_SETUP, SHOT_WINDOW } from "./docShots";
+import { contentClip, DOC_SHOTS, jsLiteral, parseShotArgs, pngSize, SCRIPT_SETUP, SHOT_WINDOW } from "./docShots";
 
 const REPO = path.resolve(__dirname, "../..");
+
+describe("jsLiteral", () => {
+	it("round-trips strings, arrays and objects as JavaScript source", () => {
+		for (const value of ["scripts", "data-mason-shot", ["a", "b"], { install: ["x"], n: 1 }, 'quote " and \\ backslash']) {
+			expect(new Function(`return ${jsLiteral(value)};`)()).toEqual(value);
+		}
+	});
+	it("escapes the characters JSON.stringify leaves raw in code (<, >, /, U+2028, U+2029)", () => {
+		const tricky = "</script><!-- a/b \u2028 \u2029";
+		const literal = jsLiteral(tricky);
+		expect(literal).not.toMatch(/[<>\/\u2028\u2029]/);
+		expect(new Function(`return ${literal};`)()).toBe(tricky);
+	});
+});
 
 describe("parseShotArgs", () => {
 	const base = "/work";

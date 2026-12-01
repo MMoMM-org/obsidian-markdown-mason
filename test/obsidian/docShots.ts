@@ -133,3 +133,20 @@ export function pngSize(png: Buffer): { width: number; height: number } {
 	if (png.length < 24 || !png.subarray(0, 8).equals(PNG_SIGNATURE) || png.toString("ascii", 12, 16) !== "IHDR") throw new Error("Not a PNG");
 	return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
 }
+
+/** Escapes for the characters JSON.stringify leaves raw but code embedding must not (HTML-significant or line separators). */
+const UNSAFE_IN_CODE: Readonly<Record<string, string>> = {
+	"<": "\\u003C",
+	">": "\\u003E",
+	"/": "\\u002F",
+	"\u2028": "\\u2028",
+	"\u2029": "\\u2029",
+};
+
+/**
+ * `value` as a JavaScript literal, safe to splice into source evaluated over
+ * CDP: JSON.stringify, then the remaining unsafe characters escaped.
+ */
+export function jsLiteral(value: unknown): string {
+	return JSON.stringify(value).replace(/[<>\/\u2028\u2029]/g, (ch) => UNSAFE_IN_CODE[ch] ?? ch);
+}
