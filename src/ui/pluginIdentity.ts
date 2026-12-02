@@ -1,10 +1,12 @@
-import type { PluginManifest, SettingDefinitionAction } from "obsidian";
+import type { PluginManifest, Setting, SettingDefinitionAction, SettingDefinitionRender } from "obsidian";
 
 // ---------------------------------------------------------------------------
 // pluginIdentity — who the plugin is, as shown in the settings tab
 //
-// The declarative settings tab has no heading above the first group, so the
-// plugin's identity lives in a "Documentation" action row (spec 010, ADR-3).
+// Two surfaces: the brand header, the first row of the main page (#57), and
+// the "Documentation" action row that closes Advanced (spec 010, ADR-3). The
+// header is left out of settings search; the Documentation row is what search
+// finds for "help" or "version".
 //
 // COMMUNITY COMPLIANCE
 // - Manifest strings are only ever concatenated into a plain-string desc —
@@ -14,6 +16,9 @@ import type { PluginManifest, SettingDefinitionAction } from "obsidian";
 
 /** Repository URL the Documentation link opens. */
 export const REPO_URL = "https://github.com/MMoMM-org/obsidian-markdown-mason";
+
+/** One-sentence tagline under the header's identity line (same as the README's). */
+export const TAGLINE = "Solid formatting, block by block.";
 
 const DESC_SEPARATOR = " · ";
 
@@ -49,4 +54,39 @@ export function buildDocumentationRow(
 		aliases: ["help", "version"],
 		action: () => openUrl(REPO_URL),
 	};
+}
+
+/**
+ * Build the brand header: the first row of the main settings page.
+ * Obsidian fills the row with `name` (the plugin name) and `desc` (the
+ * tagline); render appends "v<version> · <author> · Documentation", the last
+ * a link to the repository. Not searchable, no aliases.
+ */
+export function buildBrandHeaderRow(manifest: PluginManifest): SettingDefinitionRender {
+	return {
+		name: manifest.name,
+		desc: TAGLINE,
+		searchable: false,
+		render: (setting: Setting) => {
+			renderBrandHeader(setting, manifest);
+		},
+	};
+}
+
+/** Returns nothing on purpose: a render result other than a function or undefined breaks Obsidian 1.13 on page switch. */
+function renderBrandHeader(setting: Setting, manifest: PluginManifest): void {
+	setting.settingEl.addClass("mason-settings-header");
+	const nameEl = setting.nameEl;
+	nameEl.createSpan({ text: `v${manifest.version}`, cls: "mason-settings-header-version" });
+	const author = parseAuthorName(manifest.author);
+	if (author !== "") {
+		nameEl.createSpan({ text: "·", cls: "mason-settings-header-sep" });
+		nameEl.createSpan({ text: author, cls: "mason-settings-header-author" });
+	}
+	nameEl.createSpan({ text: "·", cls: "mason-settings-header-sep" });
+	nameEl.createEl("a", {
+		text: "Documentation",
+		cls: "mason-settings-header-link",
+		attr: { href: REPO_URL, target: "_blank", rel: "noopener noreferrer" },
+	});
 }

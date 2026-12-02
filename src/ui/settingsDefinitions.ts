@@ -5,6 +5,7 @@ import type {
 	SettingDefinitionGroup,
 	SettingDefinitionItem,
 	SettingDefinitionPage,
+	SettingDefinitionRender,
 } from "obsidian";
 import type { FixedKey } from "./settingsControlStore";
 
@@ -13,8 +14,8 @@ import type { FixedKey } from "./settingsControlStore";
 //
 // Single source of truth for the fixed settings (name, desc, search aliases,
 // control, section) and the builder that arranges them into the main settings
-// page. The Scripts page, the Commands page and the Documentation row are
-// injected, so this module knows nothing about scripts.
+// page. The brand header, the Scripts page, the Commands page and the
+// Documentation row are injected, so this module knows nothing about scripts.
 //
 // - No `id` on any item: Obsidian keys rows by control key or name, so names
 //   must stay stable and unique among siblings (spec 010, deviation D-1).
@@ -234,11 +235,14 @@ export interface MainPageParts {
 	commandsPage: SettingDefinitionPage;
 	/** The "Documentation" action row that closes the Advanced group. */
 	identityRow: SettingDefinitionAction;
+	/** The brand header, the first row of the page (#57). */
+	headerRow: SettingDefinitionRender;
 }
 
 /** The main settings page in render order. Never empty: the fixed settings are always there. */
 export function buildMainPageItems(parts: MainPageParts): SettingDefinitionItem<FixedKey>[] {
 	return [
+		parts.headerRow,
 		...controlRows("general"),
 		parts.scriptsPage,
 		parts.commandsPage,

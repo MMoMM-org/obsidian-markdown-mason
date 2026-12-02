@@ -169,3 +169,23 @@
 	gap: var(--size-4-2);
 	margin-top: var(--size-4-3);
 }
+
+/* Brand header: first row of the main settings page (#57). */
+.mason-settings-header .setting-item-name {
+	font-size: var(--font-ui-large);
+	font-weight: var(--font-semibold);
+}
+
+.mason-settings-header-version,
+.mason-settings-header-sep,
+.mason-settings-header-author,
+.mason-settings-header-link {
+	margin-left: var(--size-4-2);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-normal);
+	color: var(--text-muted);
+}
+
+.mason-settings-header-link {
+	color: var(--text-accent);
+}

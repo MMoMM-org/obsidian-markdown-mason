@@ -7,10 +7,12 @@ and most take effect right away.
 ## Where settings live
 
 Open **Settings → Community plugins → Markdown Mason** (or click the options/gear icon next
-to the plugin). Everything sits on one main page, with two sub-pages for scripts:
+to the plugin). In the settings sidebar, Markdown Mason has a brick-wall icon. Everything sits
+on one main page, with two sub-pages for scripts:
 
 | On the main page | What it holds |
 |---|---|
+| Header (first row) | The plugin name, version and author, a *Documentation* link to the project page, and the tagline. Search skips it |
 | Four everyday settings (no heading) | *Resources section heading*, *Show update notes*, *Numeric-only footnotes*, *Fit paste to list context* |
 | **Scripts** (opens a page) | Your script library — see [The Scripts page](#the-scripts-page) |
 | **Commands** (opens a page) | One command per enabled script — see [The Commands page](#the-commands-page) |
