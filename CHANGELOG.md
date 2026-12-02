@@ -1,3 +1,9 @@
+## [0.11.0](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.10.0...0.11.0) (2026-12-02)
+
+### Features
+
+* **settings:** brand header and brick-wall sidebar icon ([#64](https://github.com/MMoMM-org/obsidian-markdown-mason/issues/64)) ([756b555](https://github.com/MMoMM-org/obsidian-markdown-mason/commit/756b55518af6ef4ae719eb06fddd5bdaec8abd5c)), closes [#57](https://github.com/MMoMM-org/obsidian-markdown-mason/issues/57)
+
 ## [0.10.0](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.9.4...0.10.0) (2026-12-01)
 
 ### Features
