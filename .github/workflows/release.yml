@@ -33,6 +33,7 @@ jobs:
   release:
     name: Build, release, and attest
     runs-on: ubuntu-latest
+    environment: release
 
     steps:
       - name: Checkout repository
@@ -47,12 +48,28 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          # semantic-release 25 requires Node ^22.14 || >=24.10.
-          node-version: "22"
+          # semantic-release 26 requires Node >= 26.13.
+          node-version: "26"
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
+
+      # The main-branch ruleset requires CodeQL results for every commit,
+      # which semantic-release's own release commit can never have. The
+      # GitHub Actions app cannot be a ruleset bypass actor, so the push
+      # runs as our own release GitHub App, which is a bypass actor
+      # (#55). Merges via PR stay CodeQL-gated. The `[skip ci]` in the
+      # release commit message keeps the app's push from retriggering
+      # workflows (unlike GITHUB_TOKEN, an app token would). Minted before
+      # the catalog pin so the job holds only this one credential (the
+      # catalog repo is public; any installation token can read it).
+      - name: Mint release app token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
       # ADR-15 Phase 5: auto-pin the catalog. Resolve the scripts repo's current
       # main SHA and WRITE it into PINNED_REF_DEFAULT in pinnedRef.ts. The
@@ -65,7 +82,7 @@ jobs:
       # PINNED_REF_DEFAULT stays as-is (never a placeholder).
       - name: Resolve catalog pin
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           CATALOG_REPO: MMoMM-org/markdown-mason-scripts
           CATALOG_BRANCH: main
           PIN_FILE: src/scripts/catalog/pinnedRef.ts
@@ -94,20 +111,6 @@ jobs:
 
       - name: Test (includes compliance sweep)
         run: npm test
-
-      # The main-branch ruleset requires CodeQL results for every commit,
-      # which semantic-release's own release commit can never have. The
-      # GitHub Actions app cannot be a ruleset bypass actor, so the push
-      # runs as our own release GitHub App, which is a bypass actor
-      # (#55). Merges via PR stay CodeQL-gated. The `[skip ci]` in the
-      # release commit message keeps the app's push from retriggering
-      # workflows (unlike GITHUB_TOKEN, an app token would).
-      - name: Mint release app token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
-        with:
-          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
       # semantic-release reruns `node version-bump.mjs && npm run build` via its
       # exec prepareCmd, so main.js / manifest.json / styles.css on disk carry
