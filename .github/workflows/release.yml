@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           # Full history so semantic-release can read tags + commits since the
           # last release. persist-credentials:false hands credential control to
@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           # semantic-release 26 requires Node >= 26.13.
           node-version: "26"
@@ -66,7 +66,7 @@ jobs:
       # catalog repo is public; any installation token can read it).
       - name: Mint release app token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -142,7 +142,7 @@ jobs:
       # harmless, since nothing was published. Verify with:
       #   gh attestation verify main.js --owner MMoMM-org
       - name: Attest build provenance for release assets
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
           subject-path: |
             main.js
