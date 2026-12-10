@@ -1,36 +1,32 @@
 name: CI
 
+# Runs on every pull request and on pushes to the default branch, i.e. merges.
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   pull_request:
-    branches: ["**"]
+
+permissions:
+  contents: read
 
 jobs:
-  build-lint-test:
-    name: Build, lint, and test
+  ci:
+    name: CI
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: "20"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
       - name: Type-check and build
         run: npm run build
-
       - name: Lint
         run: npm run lint
-
       - name: Check manifest
         run: npm run check:manifest
-
       - name: Test (includes compliance sweep)
         run: npm test
