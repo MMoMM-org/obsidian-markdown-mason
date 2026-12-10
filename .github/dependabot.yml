@@ -22,3 +22,10 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    # Obsidian pins the CodeMirror packages it ships as exact peer dependencies of
+    # `obsidian`. A plugin's own @codemirror/* versions follow those pins, not npm's
+    # latest: a bump makes npm override the peer pin (ERESOLVE) and the plugin
+    # compiles against a CodeMirror newer than the one Obsidian runs. Raise them
+    # together with `obsidian`, by hand.
+    ignore:
+      - dependency-name: "@codemirror/*"
