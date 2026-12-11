@@ -39,3 +39,8 @@ updates:
       # when #84 is resolved.
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
+      # @types/node follows the oldest Node the tooling runs on (CI: Node 24), so
+      # the build and tests cannot type-check against APIs CI lacks. Raise its
+      # major together with CI's node-version, by hand.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
