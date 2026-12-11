@@ -74,7 +74,7 @@ export class DevDirAdapter implements CatalogSource {
 		} catch (cause) {
 			throw new Error(
 				`DevDirAdapter: failed to read ${indexPath}: ${cause instanceof Error ? cause.message : String(cause)}`,
-				{ cause: cause instanceof Error ? cause : undefined },
+				{ cause },
 			);
 		}
 
@@ -84,7 +84,7 @@ export class DevDirAdapter implements CatalogSource {
 		} catch (cause) {
 			throw new Error(
 				`DevDirAdapter: failed to parse ${indexPath} as JSON`,
-				{ cause: cause instanceof Error ? cause : undefined },
+				{ cause },
 			);
 		}
 
@@ -106,7 +106,7 @@ export class DevDirAdapter implements CatalogSource {
 		} catch (cause) {
 			throw new Error(
 				`DevDirAdapter: failed to read script ${scriptPath}: ${cause instanceof Error ? cause.message : String(cause)}`,
-				{ cause: cause instanceof Error ? cause : undefined },
+				{ cause },
 			);
 		}
 
@@ -141,7 +141,7 @@ function _readConfigFile(configPath: string): string | null {
 		throw new Error(
 			`.mason-dev.json at ${configPath} contains malformed JSON. ` +
 			"Fix the file or remove it and set MASON_DEV_DIR instead.",
-			{ cause: cause instanceof Error ? cause : undefined },
+			{ cause },
 		);
 	}
 
