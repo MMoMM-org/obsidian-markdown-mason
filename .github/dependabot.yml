@@ -44,3 +44,9 @@ updates:
       # major together with CI's node-version, by hand.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint declares typescript ">=4.8.4 <6.1.0" as its peer range
+      # (8.75.0), so TypeScript 7 breaks linting. Minor and patch updates of
+      # TypeScript 5 still come through. Remove this entry once typescript-eslint
+      # supports the next TypeScript major.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
