@@ -32,3 +32,10 @@ updates:
     ignore:
       - dependency-name: "@codemirror/*"
       - dependency-name: "obsidian"
+      # eslint 10 is blocked upstream: plugins bundled by eslint-plugin-obsidianmd
+      # (@microsoft/eslint-plugin-sdl, eslint-plugin-import, eslint-plugin-react)
+      # declare eslint ^9 at most, so `npm ls` reports eslint 10 as invalid.
+      # Minor and patch updates of eslint 9 still come through. Remove this entry
+      # when #84 is resolved.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
