@@ -31,7 +31,8 @@ const COLD_START_TIMEOUT_MS = 30_000;
 
 // Two tabs, because the rules exclude each other on a single class:
 // prefer-setting-definitions fires only without getSettingDefinitions(), and
-// no-deprecated-display only with it.
+// no-deprecated-display only with it. The definitions must not be empty: an
+// empty array still makes Obsidian call display(), so the rule stays silent.
 const IMPERATIVE_TABS = `
 import { PluginSettingTab } from "obsidian";
 
@@ -46,8 +47,8 @@ export class ImperativeTab extends PluginSettingTab {
 }
 
 export class LeftoverDisplayTab extends PluginSettingTab {
-	getSettingDefinitions(): [] {
-		return [];
+	getSettingDefinitions(): { name: string }[] {
+		return [{ name: "Example" }];
 	}
 
 	display(): void {
