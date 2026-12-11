@@ -240,7 +240,6 @@ export function resolveScriptsDir(adapter: unknown, manifestDir: string | undefi
  */
 export function buildRequireFn(scriptsDir: string): RequireFn {
 	try {
-		// eslint-disable-next-line @typescript-eslint/no-require-imports -- Node's createRequire must be loaded via require() to build a CJS require for user scripts; there is no ESM equivalent at runtime
 		const nodeModule = require("node:module") as { createRequire(from: string): RequireFn };
 		return nodeModule.createRequire(scriptsDir + "/");
 	} catch {
