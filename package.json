@@ -43,7 +43,7 @@
 		"obsidian": "1.13.1",
 		"semantic-release": "^26.0.2",
 		"tslib": "2.4.0",
-		"typescript": "^5.8.3",
+		"typescript": "^7.0.2",
 		"typescript-eslint": "^8.61.1",
 		"vite-node": "6.0.0",
 		"vitest": "^4.1.12"
