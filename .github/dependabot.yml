@@ -26,6 +26,9 @@ updates:
     # `obsidian`. A plugin's own @codemirror/* versions follow those pins, not npm's
     # latest: a bump makes npm override the peer pin (ERESOLVE) and the plugin
     # compiles against a CodeMirror newer than the one Obsidian runs. Raise them
-    # together with `obsidian`, by hand.
+    # together with `obsidian`, by hand. `obsidian` itself is ignored for the same
+    # reason: its version must not exceed manifest.json's minAppVersion, so raising
+    # it is a deliberate change made together with minAppVersion and the pins.
     ignore:
       - dependency-name: "@codemirror/*"
+      - dependency-name: "obsidian"
