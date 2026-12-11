@@ -38,7 +38,7 @@
 		"@types/node": "^22.0.0",
 		"conventional-changelog-conventionalcommits": "^9.0.0",
 		"esbuild": "0.28.1",
-		"eslint": "^9.39.4",
+		"eslint": "^10.16.0",
 		"eslint-plugin-obsidianmd": "^0.6.0",
 		"obsidian": "1.13.1",
 		"semantic-release": "^26.0.2",
