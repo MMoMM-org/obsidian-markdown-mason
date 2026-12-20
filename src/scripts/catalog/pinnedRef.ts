@@ -33,7 +33,7 @@ const RAW_BASE_DEFAULT =
 	"https://raw.githubusercontent.com/MMoMM-org/markdown-mason-scripts";
 
 /** Fallback catalog commit SHA (MMoMM-org/markdown-mason-scripts). */
-const PINNED_REF_DEFAULT = "452468d2f88755e037639ecc4c0b037bc5311663";
+const PINNED_REF_DEFAULT = "8b0c00a9073f0decfa9b66319def9541cf5f6c95";
 
 /** Base raw-content URL — build-time override or committed default. */
 export const RAW_BASE =

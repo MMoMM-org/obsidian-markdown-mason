@@ -1,3 +1,9 @@
+## [0.11.1](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.11.0...0.11.1) (2026-12-20)
+
+### Bug Fixes
+
+* **deps:** indent the codeql-action group under the actions entry ([#103](https://github.com/MMoMM-org/obsidian-markdown-mason/issues/103)) ([24f86d4](https://github.com/MMoMM-org/obsidian-markdown-mason/commit/24f86d428e520508322898eeac02abcbe8471990))
+
 ## [0.11.0](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.10.0...0.11.0) (2026-12-02)
 
 ### Features
