@@ -75,7 +75,10 @@ const SCHEMA_VERSION = 1;
 // v4: format-in-place — run as a command on a selection now REPLACES the selected
 //     raw text (via OperationContext.replaceRange) instead of inserting a formatted
 //     copy at the cursor and leaving the original behind (which duplicated it).
-const SCRIPT_VERSION = 4;
+// v5: Resources section at any heading level — the bundled src/core/resourcesHeading.ts
+//     finds and creates the Resources section by name at any ATX level (rebuilt in #61).
+//     Same bytes under the same version would be Blocked("drift"), so the bump is mandatory.
+const SCRIPT_VERSION = 5;
 
 // Pinned git ref placeholder. The real release SHA (40 hex chars) is injected at
 // release time — the SHA of the catalog commit the shipped plugin pins to.
