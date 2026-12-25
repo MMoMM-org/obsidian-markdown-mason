@@ -4,7 +4,7 @@
 	"scripts": {
 		"perplexity-app": {
 			"id": "perplexity-app",
-			"version": 4,
+			"version": 5,
 			"checksum": "sha256:cdc0b360aa49f18e2dd24af7d877061ec3fd70f43baf8f4b31a7fbcd3156403d",
 			"path": "perplexity-app.cjs",
 			"name": "Perplexity app",
@@ -12,7 +12,7 @@
 		},
 		"perplexity-web-download": {
 			"id": "perplexity-web-download",
-			"version": 4,
+			"version": 5,
 			"checksum": "sha256:916bf9b468855398bd881837100f16605a70fab3efb70d08a2af82db9eb15a40",
 			"path": "perplexity-web-download.cjs",
 			"name": "Perplexity web download",
@@ -20,7 +20,7 @@
 		},
 		"perplexity-web": {
 			"id": "perplexity-web",
-			"version": 4,
+			"version": 5,
 			"checksum": "sha256:c02ad948bccdd73292c7e39f9a67e202dd4f32dd5d7719643bc0ca4051bb9c18",
 			"path": "perplexity-web.cjs",
 			"name": "Perplexity web",
