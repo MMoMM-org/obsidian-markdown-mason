@@ -40,7 +40,8 @@ notes.
 - **Run a script on a selection** — reformat text already in your note *in place*, or run a
   script across the whole note.
 - **Curated script library** — install reviewed formatters (currently three Perplexity copy
-  surfaces) from the in-plugin catalog, with update notifications when newer versions ship.
+  surfaces plus a selection command that backticks code-ish tokens) from the in-plugin
+  catalog, with update notifications when newer versions ship.
 - **Bring your own scripts** — import scripts from your vault and bind any script to its own
   command and hotkey.
 - **Searchable settings** — Mason's settings show up in Obsidian's settings search, also
