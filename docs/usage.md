@@ -11,7 +11,7 @@ Out of the box, no scripts are active. Enable one, then run it:
 
 1. Open **Settings → Community plugins → Markdown Mason → Scripts**.
 2. Click **Browse official** to see the curated library (currently three Perplexity
-   formatters).
+   formatters and the **Backtick code tokens** command).
 3. **Enable** the one you want. The first time, a disclosure modal explains that scripts
    run with full plugin permissions — confirm to consent. The script becomes **Active**.
 4. Run it from the command palette: **Markdown Mason: Paste and run scripts** transforms
@@ -84,4 +84,12 @@ a Perplexity copy-paste into a structured note with cascaded headings and filed 
 | **Perplexity web download** | Perplexity web "download" exports |
 
 Enable the one matching how you copied, then run **Markdown Mason: Paste and run scripts**.
+
+The library also has **Backtick code tokens**, a command-only script that never runs on
+paste. Select technical text, run **Markdown Mason: Run script…** and pick it: file-and-line references (`render.py:102-110`),
+dotted identifiers (`detail.candidate_mocs`), dataview fields and wikilinks meant as text
+(`up:: [[MOC]]`) are wrapped in backticks, so Obsidian shows them literally instead of
+linking or interpreting them. Its matching is a heuristic, so point it at a selection you
+know is technical rather than at prose.
+
 More formats may be added to the catalog over time.
