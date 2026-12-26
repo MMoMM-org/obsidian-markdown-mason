@@ -1,3 +1,9 @@
+## [0.12.0](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.11.1...0.12.0) (2026-12-26)
+
+### Features
+
+* **catalog:** ship the Backtick code tokens script and Perplexity v5 ([#112](https://github.com/MMoMM-org/obsidian-markdown-mason/issues/112)) ([acb0664](https://github.com/MMoMM-org/obsidian-markdown-mason/commit/acb06643af1f4ddb7b0ded8d0e63c3cf0e430e77)), references [MMoMM-org/markdown-mason-scripts#8](https://github.com/MMoMM-org/markdown-mason-scripts/issues/8) [#111](https://github.com/MMoMM-org/obsidian-markdown-mason/issues/111)
+
 ## [0.11.1](https://github.com/MMoMM-org/obsidian-markdown-mason/compare/0.11.0...0.11.1) (2026-12-20)
 
 ### Bug Fixes
